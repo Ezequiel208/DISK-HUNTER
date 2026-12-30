@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Compilación (PyInstaller)
+build/
+dist/
+*.spec
+*.exe
+
+# Reportes generados al usar la app
+reporte_disco.json
+*.log
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
