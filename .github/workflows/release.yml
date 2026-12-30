@@ -1,8 +1,11 @@
-# Compila DiskHunter.exe en Windows y lo adjunta a una release
-# cada vez que se sube una etiqueta tipo v1.2.0.
+# Compila DiskHunter.exe en Windows y lo adjunta a la release.
+# Se dispara al publicar una release desde GitHub (Releases -> Draft a new release)
+# o al subir una etiqueta tipo v1.2.0.
 name: Compilar y publicar release
 
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
@@ -48,4 +51,5 @@ jobs:
           files: |
             dist/DiskHunter.exe
             dist/DiskHunter.exe.sha256
-          body_path: .github/RELEASE_NOTES.md
+          # En una release creada desde la web se respeta el texto que escribiste
+          body_path: ${{ github.event_name == 'push' && '.github/RELEASE_NOTES.md' || '' }}
